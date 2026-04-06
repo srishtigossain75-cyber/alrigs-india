@@ -7,17 +7,19 @@
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
     <style>
+        /* Design Tokens */
         :root {
             --bg-color: #0a0a0f;
             --primary-accent: #1a6bff;
             --secondary-accent: #00c2cb;
-            --text-white: #ffffff;
-            --text-dim: #a0a0ab;
-            --card-bg: #111118;
+            --white: #ffffff;
+            --card-bg: #11111a;
+            --max-width: 1100px;
         }
 
+        /* Base Reset */
         * {
             margin: 0;
             padding: 0;
@@ -27,20 +29,29 @@
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-color);
-            color: var(--text-white);
+            color: var(--white);
             line-height: 1.6;
             overflow-x: hidden;
         }
 
         .container {
-            max-width: 1100px;
+            max-width: var(--max-width);
             margin: 0 auto;
-            padding: 0 2rem;
+            padding: 0 24px;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.1;
+        }
+
+        a {
+            text-decoration: none;
+            transition: 0.3s ease;
         }
 
         /* 1. NAV BAR */
         nav {
-            padding: 1.5rem 0;
+            padding: 24px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
@@ -53,51 +64,44 @@
         .logo {
             font-weight: 800;
             font-size: 1.5rem;
-            color: var(--text-white);
+            color: var(--white);
         }
 
-        .nav-right {
+        .nav-domain {
             color: var(--secondary-accent);
-            font-weight: 600;
-            letter-spacing: 0.5px;
+            font-weight: 700;
         }
 
-        /* 2. HERO */
+        /* 2. HERO SECTION */
         .hero {
-            padding: 120px 0 80px;
+            padding: 100px 0 80px;
             text-align: center;
         }
 
         .hero h1 {
             font-size: clamp(2.5rem, 6vw, 4rem);
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
             font-weight: 800;
+            margin-bottom: 24px;
             max-width: 900px;
             margin-left: auto;
             margin-right: auto;
         }
 
         .hero p {
-            font-size: 1.25rem;
-            color: var(--text-dim);
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: rgba(255, 255, 255, 0.8);
             max-width: 700px;
-            margin: 0 auto 2.5rem;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 1.1rem 2.2rem;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            cursor: pointer;
+            margin: 0 auto 40px;
         }
 
         .btn-primary {
             background-color: var(--primary-accent);
-            color: white;
+            color: var(--white);
+            padding: 18px 36px;
+            border-radius: 4px;
+            font-weight: 700;
+            display: inline-block;
+            font-size: 1.1rem;
         }
 
         .btn-primary:hover {
@@ -106,111 +110,114 @@
         }
 
         /* 3. WHO IT IS FOR */
-        .who-it-is-for {
+        .who-for {
             padding: 80px 0;
         }
 
         .section-title {
             text-align: center;
             font-size: 2.5rem;
-            margin-bottom: 4rem;
-            font-weight: 700;
+            margin-bottom: 50px;
+            font-weight: 800;
         }
 
-        .grid {
+        .card-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
+            gap: 24px;
         }
 
         .card {
             background-color: var(--card-bg);
-            padding: 3rem 2rem;
-            border: 2px solid var(--secondary-accent);
+            border: 1px solid var(--secondary-accent);
+            padding: 40px;
             border-radius: 8px;
-            transition: transform 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
         }
 
         .card h3 {
             font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--secondary-accent);
+            color: var(--white);
         }
 
         .card p {
+            color: rgba(255, 255, 255, 0.7);
             font-size: 1rem;
-            color: var(--text-dim);
         }
 
         /* 4. THE GUARANTEE */
         .guarantee {
-            background-color: #050508;
+            background-color: #000000;
             padding: 100px 0;
-            margin: 60px 0;
             text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
         }
 
         .guarantee h2 {
-            font-size: clamp(2rem, 5vw, 3rem);
-            max-width: 900px;
-            margin: 0 auto 1.5rem;
-            line-height: 1.2;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
             font-weight: 800;
+            margin-bottom: 20px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 20px;
         }
 
         .guarantee p {
-            font-size: 1.4rem;
             color: var(--secondary-accent);
-            font-weight: 600;
-        }
-
-        /* 5. YOUR TERRITORY LEADER */
-        .leader {
-            padding: 80px 0;
-        }
-
-        .leader-content {
-            background: var(--card-bg);
-            padding: 4rem;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .leader-title {
-            color: var(--primary-accent);
+            font-size: 1.4rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-size: 0.85rem;
-            margin-bottom: 1rem;
         }
 
-        .leader h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
+        /* 5. TERRITORY LEADER */
+        .leader {
+            padding: 100px 0;
+        }
+
+        .leader-flex {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 30px;
+            max-width: 800px;
+        }
+
+        .leader-tag {
+            color: var(--primary-accent);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .leader-name {
+            font-size: 3rem;
+            font-weight: 800;
         }
 
         .leader-bio {
-            font-size: 1.15rem;
-            color: var(--text-dim);
-            margin-bottom: 2.5rem;
-            max-width: 750px;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
         }
 
         .btn-outline {
-            border: 1px solid var(--text-white);
-            color: var(--text-white);
-            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 4px;
+            font-weight: 700;
+            display: inline-block;
         }
 
         .btn-outline:hover {
-            background: var(--text-white);
+            background-color: var(--white);
             color: var(--bg-color);
         }
 
@@ -221,37 +228,30 @@
             border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        footer p {
-            color: var(--text-dim);
-            margin-bottom: 0.5rem;
-        }
-
-        footer .brand {
+        .footer-brand {
             font-weight: 700;
-            color: var(--text-white);
-            margin-bottom: 1rem;
-            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: block;
         }
 
-        footer a {
+        .footer-link {
             color: var(--primary-accent);
-            text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 20px;
         }
 
-        footer .network-tag {
-            margin-top: 1.5rem;
-            font-size: 0.85rem;
-            opacity: 0.6;
+        .footer-network {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
         }
 
         /* Responsive */
         @media (max-width: 768px) {
-            .hero { padding: 80px 0 50px; }
-            .section-title { font-size: 2rem; margin-bottom: 2.5rem; }
-            .leader-content { padding: 2.5rem 1.5rem; text-align: center; }
-            .leader h2 { font-size: 2rem; }
-            .grid { grid-template-columns: 1fr; }
+            .hero { padding: 60px 0; }
+            .section-title { font-size: 2rem; }
+            .leader-name { font-size: 2.2rem; }
+            .card { padding: 30px; }
         }
     </style>
 </head>
@@ -261,38 +261,35 @@
     <nav>
         <div class="container">
             <div class="logo">ALRigs</div>
-            <div class="nav-right">india.alrigs.com</div>
+            <div class="nav-domain">india.alrigs.com</div>
         </div>
     </nav>
 
-    <!-- 2. HERO -->
+    <!-- 2. HERO SECTION -->
     <header class="hero">
         <div class="container">
             <h1>Your business is leaking money. Every day.</h1>
             <p>Indian businesses lose 18–30% of revenue to invisible operational gaps. We close them.</p>
-            <a href="mailto:india@alrigs.com" class="btn btn-primary">Talk to Tarun — Book 15 Minutes</a>
+            <a href="mailto:india@alrigs.com" class="btn-primary">Talk to Tarun — Book 15 Minutes</a>
         </div>
     </header>
 
     <!-- 3. WHO IT IS FOR -->
-    <section class="who-it-is-for">
+    <section class="who-for">
         <div class="container">
             <h2 class="section-title">Built for Indian Business</h2>
-            <div class="grid">
-                <!-- Card 1 -->
+            <div class="card-grid">
                 <div class="card">
                     <h3>Manufacturing & Distribution</h3>
-                    <p>Inefficient floor operations and fragmented supply chain visibility are draining your margins.</p>
+                    <p>Fragmented supply chains and production inefficiencies are draining your operational margins silently.</p>
                 </div>
-                <!-- Card 2 -->
                 <div class="card">
                     <h3>Retail & Trading</h3>
-                    <p>High inventory carrying costs and uncaptured customer demand patterns lead to massive revenue leakage.</p>
+                    <p>Inventory wastage and unoptimized stock levels lead to consistent cash flow leakage across your network.</p>
                 </div>
-                <!-- Card 3 -->
                 <div class="card">
                     <h3>Professional Services</h3>
-                    <p>Manual administrative heavy lifting and unbilled utilization hours are slowing your ability to scale.</p>
+                    <p>Manual document workflows and untracked billable utilization are slowing your ability to scale profitably.</p>
                 </div>
             </div>
         </div>
@@ -309,11 +306,11 @@
     <!-- 5. YOUR TERRITORY LEADER -->
     <section class="leader">
         <div class="container">
-            <div class="leader-content">
-                <div class="leader-title">ALRigs India Territory Leader</div>
-                <h2>Tarun Verma</h2>
+            <div class="leader-flex">
+                <span class="leader-tag">ALRigs India Territory Leader</span>
+                <h2 class="leader-name">Tarun Verma</h2>
                 <p class="leader-bio">Tarun leads ALRigs India, working directly with Indian founders and operators to eliminate revenue leakage and install sovereign AI infrastructure.</p>
-                <a href="#" class="btn btn-outline">Connect with Tarun on LinkedIn</a>
+                <a href="https://www.linkedin.com" target="_blank" class="btn-outline">Connect with Tarun on LinkedIn</a>
             </div>
         </div>
     </section>
@@ -321,9 +318,9 @@
     <!-- 6. FOOTER -->
     <footer>
         <div class="container">
-            <p class="brand">ALRigs — Sovereign | Business AI | Humanely</p>
-            <a href="https://www.alrigs.com">www.alrigs.com</a>
-            <p class="network-tag">Part of the global ALRigs Territory Network.</p>
+            <span class="footer-brand">ALRigs — Sovereign | Business AI | Humanely</span>
+            <a href="https://www.alrigs.com" class="footer-link">www.alrigs.com</a>
+            <p class="footer-network">Part of the global ALRigs Territory Network.</p>
         </div>
     </footer>
 
